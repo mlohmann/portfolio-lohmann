@@ -4,31 +4,29 @@ import type { Direction } from "@/types";
 import { animation, colors } from "@/style";
 
 /** Direction-aware SVG container for the project navigation chevron. */
-const SVGWrapper = styled.svg.withConfig({
-  shouldForwardProp: (prop) => prop !== "direction",
-})<Direction>`
+const SVGWrapper = styled.svg<{ $direction: Direction["direction"] }>`
   position: relative;
   top: 50%;
-  transition: all ${animation.fast};
+  transition: transform ${animation.fast}, fill ${animation.fast};
   fill: ${colors.secondary};
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
- 
-  transform: ${({ direction }) =>
-    direction === "next"
+
+  transform: ${({ $direction }) =>
+    $direction === "next"
       ? "translate(18px, -50%) scaleX(-1);"
-      : "translate(18px,-50%);"}
+      : "translate(18px, -50%);"}
 
   a.active:hover &,
   a.active:focus-visible & {
     fill: ${colors.tertiary};
 
-    transform: ${({ direction }) =>
-      direction === "next"
+    transform: ${({ $direction }) =>
+      $direction === "next"
         ? "translate(36px, -50%) scaleX(-1);"
-        : "translate(0,-50%);"}
+        : "translate(0, -50%);"}
   }
 `;
 export default SVGWrapper;

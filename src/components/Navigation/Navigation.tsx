@@ -142,7 +142,7 @@ const Navigation = () => {
   return (
     <>
       <NavigationFull
-        showmenu={showmenu}
+        $showmenu={showmenu}
         ref={menuRef}
         id="site-navigation"
         role="dialog"
@@ -151,9 +151,9 @@ const Navigation = () => {
         aria-hidden={!showmenu}
       >
         <NavWrapper>
-          <NavList showmenu={showmenu}>
+          <NavList $showmenu={showmenu}>
             {NAV_LINKS.map(({ to, display }, idx) => (
-              <NavItem showmenu={showmenu} key={display} index={idx}>
+              <NavItem $showmenu={showmenu} key={display} $index={idx}>
                 <NavLink
                   to={to}
                   activeProps={{ "data-active": true }}

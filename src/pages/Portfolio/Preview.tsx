@@ -47,7 +47,7 @@ const Preview = ({
   const projectLink = `/portfolio/project/${id}`;
 
   return (
-    <PreviewRow displayLayout={displayLayout}>
+    <PreviewRow $displayLayout={displayLayout}>
       {/* Description and divider column; PreviewRow controls its visual side. */}
       <Column $largeDesktop={6} $desktop={6}>
         <RowFullHeight>

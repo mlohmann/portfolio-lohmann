@@ -4,14 +4,12 @@ import { Link } from "@tanstack/react-router";
 import type { Direction } from "@/types";
 
 /** Project-detail link with interaction styles that depend on its direction. */
-const LinkWrapper = styled(Link).withConfig({
-  shouldForwardProp: (prop) => prop !== "direction",
-})<Direction>`
+const LinkWrapper = styled(Link)<{ $direction: Direction["direction"] }>`
   position: relative;
   display: block;
   perspective: 1000px;
 
-  perspective-origin: ${({ direction }) =>
-    direction === "next" ? "0% 50%" : "100% 50%"};
+  perspective-origin: ${({ $direction }) =>
+    $direction === "next" ? "0% 50%" : "100% 50%"};
 `;
 export default LinkWrapper;

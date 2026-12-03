@@ -34,7 +34,7 @@ const Work = ({ items }: WorkProps) => {
 
           return (
             <Fragment key={`${company.company}-${company.title}`}>
-              <AboutRow displayLayout={displayLayout}>
+              <AboutRow $displayLayout={displayLayout}>
                 <Column $desktop={1} $largeDesktop={1} />
                 <Column $desktop={5} $largeDesktop={5}>
                   <AnimatedOnScroll animationIn="fadeInUpMedium">

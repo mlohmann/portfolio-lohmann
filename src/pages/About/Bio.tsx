@@ -40,7 +40,7 @@ const Bio = ({ items }: BioProps) => {
 
           return (
             <Fragment key={`${item.location}-${item.years ?? idx}`}>
-              <AboutRow displayLayout={displayLayout}>
+              <AboutRow $displayLayout={displayLayout}>
                 <Column $desktop={1} $largeDesktop={1} />
                 <Column $desktop={5} $largeDesktop={5}>
                   <AnimatedOnScroll animationIn="fadeInUpMedium">

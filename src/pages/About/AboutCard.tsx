@@ -15,7 +15,7 @@ type AboutCardProps = LayoutType & {
 /** Display one timeline entry and orient its marker for the selected layout. */
 const AboutCard = ({ title, text, years, displayLayout }: AboutCardProps) => (
   <>
-    <AboutCardWrapper displayLayout={displayLayout}>
+    <AboutCardWrapper $displayLayout={displayLayout}>
       <H5 as="h3">{title}</H5>
       <Spacer size="sm" />
       <AboutCardParagraph>{text}</AboutCardParagraph>
@@ -26,7 +26,7 @@ const AboutCard = ({ title, text, years, displayLayout }: AboutCardProps) => (
         </>
       )}
     </AboutCardWrapper>
-    <AboutDot displayLayout={displayLayout} />
+    <AboutDot $displayLayout={displayLayout} />
   </>
 );
 

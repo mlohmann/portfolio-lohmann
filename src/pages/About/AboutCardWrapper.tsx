@@ -5,9 +5,7 @@ import { sizes } from "@/style";
 import type { LayoutType } from "@/types";
 
 /** Timeline entry content panel with layout-dependent marker spacing. */
-const AboutCardWrapper = styled.div.withConfig({
-  shouldForwardProp: (prop) => prop !== "displayLayout",
-})<LayoutType>`
+const AboutCardWrapper = styled.div<{ $displayLayout?: LayoutType["displayLayout"] }>`
   position: relative;
   color: ${colors.textSecondary};
   background: ${colors.backgroundSecondary};
@@ -25,8 +23,8 @@ const AboutCardWrapper = styled.div.withConfig({
   ${sizes.query.desktop} {
     width: calc(100% - 23px);
 
-    ${({ displayLayout = "left" }) => {
-      const isLeft = displayLayout === "left";
+    ${({ $displayLayout = "left" }) => {
+      const isLeft = $displayLayout === "left";
       const leftValue = isLeft ? "0" : "23px";
 
       return `

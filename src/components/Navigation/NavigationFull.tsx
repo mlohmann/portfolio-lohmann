@@ -3,14 +3,12 @@ import styled, { css } from "styled-components";
 import { animation, colors, sizes } from "@/style";
 
 /** Off-canvas navigation surface; its visibility state is controlled by Navigation. */
-const NavigationFull = styled.div
-  .withConfig({
-    shouldForwardProp: (prop) => prop !== "showmenu",
-  })
-  .attrs<{ showmenu?: boolean; inert?: string }>(({ showmenu }) => ({
+const NavigationFull = styled.div.attrs<{ $showmenu?: boolean; inert?: string }>(
+  ({ $showmenu }) => ({
     // React 18 forwards an empty string as the native boolean attribute.
-    inert: showmenu ? undefined : "",
-  }))`
+    inert: $showmenu ? undefined : "",
+  }),
+)`
   position: fixed;
   top: 0;
   left: 0;
@@ -31,8 +29,8 @@ const NavigationFull = styled.div
     width: 100%;
   }
 
-  ${({ showmenu }) =>
-    showmenu &&
+  ${({ $showmenu }) =>
+    $showmenu &&
     css`
       transform: translate3d(0, 0, 0);
       transition: transform ${animation.drawer};
