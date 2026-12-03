@@ -10,7 +10,7 @@ const Status = styled.section`
   color: ${colors.white};
   min-height: 70dvh;
 
-  h1 {
+  h1, h2 {
     font-size: ${typography.sizing.h4};
     white-space: normal;
     margin: 0 0 ${sizes.spacing.md}px;
@@ -51,6 +51,7 @@ const RetryButton = styled.button`
 type RouteErrorStateProps = {
   id: string;
   title: string;
+  headingAs?: "h1" | "h2";
   message: string;
   onRetry?: () => void;
   isAlert?: boolean;
@@ -61,13 +62,14 @@ type RouteErrorStateProps = {
 const RouteErrorState = ({
   id,
   title,
+  headingAs = "h1",
   message,
   onRetry,
   isAlert = true,
   showPortfolioLink = false,
 }: RouteErrorStateProps) => (
   <Status aria-labelledby={id}>
-    <H1 id={id} tabIndex={-1}>
+    <H1 as={headingAs} id={id} tabIndex={-1}>
       {title}
     </H1>
     <Paragraph role={isAlert ? "alert" : "status"}>{message}</Paragraph>

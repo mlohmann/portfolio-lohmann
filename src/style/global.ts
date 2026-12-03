@@ -21,7 +21,7 @@ const GlobalStyle = createGlobalStyle`
         overflow-x: hidden;
     }
     p {
-        text-wrap: pretty;
+        text-wrap: balance;
     }
     *{ 
         box-sizing: border-box;

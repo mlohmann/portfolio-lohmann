@@ -7,6 +7,7 @@ const HorizontalSpacer = styled.div`
   background: ${colors.white};
   width: 100%;
   height: 2px;
+  position: relative;
   top: 2px;
 `;
 export default HorizontalSpacer;

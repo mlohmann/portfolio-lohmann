@@ -46,6 +46,7 @@ const About = () => {
           <Loading />
         ) : failed ? (
           <RouteErrorState
+            headingAs="h2"
             id="about-error-title"
             title="Profile details could not be loaded"
             message="Please try again, or connect with me on LinkedIn."

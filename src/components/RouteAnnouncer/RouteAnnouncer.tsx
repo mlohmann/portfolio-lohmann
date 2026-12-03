@@ -87,13 +87,11 @@ function RouteFocusHandler({
   children: ReactNode;
 }) {
   const { announce } = useContext(RouteAnnouncerContext);
-  const isInitialMount = useRef(true);
+  const previousPathname = useRef(pathname);
 
   useEffect(() => {
-    if (isInitialMount.current) {
-      isInitialMount.current = false;
-      return;
-    }
+    if (previousPathname.current === pathname) return;
+    previousPathname.current = pathname;
 
     let observer: MutationObserver | null = null;
     let announceTimer: ReturnType<typeof setTimeout> | null = null;

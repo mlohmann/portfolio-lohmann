@@ -268,7 +268,7 @@ const Project = () => {
       err instanceof Error &&
       (err.message.includes("JSON data file not found") ||
         err.message.includes("Published CMS entry not found"));
-    if (isNotFound(error) || isNotFound(projectError)) {
+    if (isNotFound(error)) {
       return <Error404 />;
     }
     return (

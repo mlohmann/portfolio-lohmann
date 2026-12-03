@@ -1,4 +1,10 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
+
+// Screenshots use the bundled fonts even when a cold browser misses the optional swap window.
+const screenshotFonts = readFileSync("src/fonts.css", "utf8").replaceAll(
+  "font-display: optional", "font-display: swap",
+);
 
 // Match the existing production suite: excluded artwork uses a stable fixture.
 // Fonts, backgrounds, logos, markup, and layout are rendered by the real build.
@@ -35,6 +41,9 @@ for (const entry of pages) {
     if (entry.name === "puma") {
       await expect(page.locator('main img[alt^="PUMA"], main img[alt^="Shoe customization"], main img[alt^="Completed custom"]')).toHaveCount(15);
       await expect(page.locator("main")).toContainText("Flash development");
+    }
+    if (entry.name === "home") {
+      await page.addStyleTag({ content: screenshotFonts });
     }
     // Visit every section so lazy images and intersection-driven entrances settle.
     await page.evaluate(async () => {
