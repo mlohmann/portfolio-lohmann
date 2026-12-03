@@ -33,6 +33,7 @@ NOTES.md
 !/scripts/prerender.mjs
 !/scripts/test-production.mjs
 !/scripts/generate-supabase-import.mjs
+!/scripts/supabase-upload-url.mjs
 !/scripts/upload-supabase-images.mjs
 !/scripts/upload-supabase-data.mjs
 !/scripts/prepare-responsive-images.py

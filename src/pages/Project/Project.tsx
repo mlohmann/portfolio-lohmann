@@ -1,3 +1,4 @@
+import { isWebLink } from "@/data/isWebLink";
 import { useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
@@ -165,8 +166,8 @@ const Project = () => {
                 animationIn="fadeInUpMedium"
                 key={`link-${idx}`}
               >
-                {projectData.active === false ? (
-                  <ProjectNonSite>{displayURL} (inactive)</ProjectNonSite>
+                {projectData.active === false || !isWebLink(url) ? (
+                  <ProjectNonSite>{displayURL}{projectData.active === false && " (inactive)"}</ProjectNonSite>
                 ) : (
                   <ProjectLink
                     href={url}

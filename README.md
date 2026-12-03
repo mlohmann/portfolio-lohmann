@@ -90,7 +90,7 @@ The build runs `scripts/prerender.mjs`, producing homepage HTML, captured
 styled-components styles, and structured metadata in `dist/index.html`. Native
 homepage controls provide menu keyboard behavior without loading React. Deep
 links use the neutral `dist/spa.html` shell and then load React. Apache hosting
-uses the included `.htaccess`; other hosts must also send non-file deep links to
+requires `mod_headers`, `mod_rewrite`, and file-info overrides for the included `.htaccess`; other hosts must also send non-file deep links to
 `spa.html`, preserving `index.html` for the homepage.
 
 ## Images and assets

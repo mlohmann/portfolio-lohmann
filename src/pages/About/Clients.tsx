@@ -1,3 +1,4 @@
+import { isWebLink } from "@/data/isWebLink";
 import { imagePresentation } from "@/data/imagePresentation";
 import { imageUrl } from "@/data/images";
 import config from "@/data/config";
@@ -34,7 +35,7 @@ const Clients = ({ items }: ClientsProps) => (
               $largeDesktop="3-9"
             >
               <AnimatedOnScroll animationIn="fadeInUpMedium">
-                {url ? (
+                {isWebLink(url) ? (
                   <a href={url} target="_blank" rel="noopener noreferrer">
                     <img
                       {...imagePresentation(

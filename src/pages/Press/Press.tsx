@@ -1,3 +1,4 @@
+import { isWebLink } from "@/data/isWebLink";
 import { Fragment } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -265,13 +266,17 @@ const Press = () => {
             <Fragment key={url || title}>
               <Row pretty={true}>
                 <AnimatedOnScroll animationIn="fadeInUpMedium">
-                  <PressLink
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {title}
-                  </PressLink>
+                  {isWebLink(url) ? (
+                    <PressLink
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {title}
+                    </PressLink>
+                  ) : (
+                    <Paragraph>{title}</Paragraph>
+                  )}
                 </AnimatedOnScroll>
               </Row>
               <Row>
