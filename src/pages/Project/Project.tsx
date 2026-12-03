@@ -1,4 +1,5 @@
 import { memo, useMemo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 
 import { imageUrl } from "@/data/images";
@@ -29,7 +30,7 @@ import {
   ProjectNonSite,
 } from "./ProjectTypography";
 import ThumbPreview from "./ThumbPreview";
-import { ErrorDisplay } from "@/components/ErrorDisplay";
+import { RouteErrorState } from "@/components/ErrorDisplay";
 import Error404 from "../Error404";
 import PrevNextNav from "./PrevNextNav";
 import Seo from "@/seo";
@@ -83,6 +84,7 @@ const projectRouteApi = getRouteApi("/portfolio/project/$project");
 
 /** Loads the selected project, supporting project data, and adjacent navigation. */
 const Project = () => {
+  const queryClient = useQueryClient();
   const { project } = projectRouteApi.useParams();
   const { data, isLoading, error } = useContent<ProjectType>(
     `${config.projectsPath}${project}`,
@@ -276,9 +278,22 @@ const Project = () => {
           path={`/portfolio/project/${project}`}
           type="article"
         />
-        <ErrorDisplay>
-          {error?.toString() || projectError?.toString()}
-        </ErrorDisplay>
+        <RouteErrorState
+          id="project-error-title"
+          title="Project could not be loaded"
+          message="Please try again, or return to the portfolio to browse other work."
+          showPortfolioLink
+          onRetry={() => {
+            void queryClient.resetQueries({
+              queryKey: ["json", `${config.projectsPath}${project}`],
+              exact: true,
+            });
+            void queryClient.resetQueries({
+              queryKey: ["json", "projects"],
+              exact: true,
+            });
+          }}
+        />
       </ContentWrapper>
     );
   }

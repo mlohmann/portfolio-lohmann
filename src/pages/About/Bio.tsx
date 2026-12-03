@@ -1,18 +1,15 @@
 import { Fragment } from "react";
 
-import { useContent } from "@/hooks";
 import {
   AnimatedOnScroll,
   Spacer,
   Column,
   AdditionalInfo,
   HideDesktop,
-  Loading,
 } from "@/components";
 import AboutCard from "./AboutCard";
 import AboutRow from "./AboutRow";
 import AboutTimeline from "./AboutTimeline";
-import { ErrorDisplay } from "@/components/ErrorDisplay";
 
 /** Personal timeline record returned by the `bio` content collection. */
 type BioType = {
@@ -21,15 +18,14 @@ type BioType = {
   text: string;
 };
 
-/** Loads and displays the personal timeline in reverse chronological order. */
-const Bio = () => {
-  const { data, isLoading, error } = useContent<{ bio: BioType[] }>("bio");
+type BioProps = {
+  items: BioType[];
+};
 
-  if (error) return <ErrorDisplay>{error.toString()}</ErrorDisplay>;
-  if (isLoading || !data) return <Loading />;
-
+/** Displays the personal timeline in reverse chronological order. */
+const Bio = ({ items }: BioProps) => {
   // Reverse a copy so presentation order does not mutate cached query data.
-  const reversed = data.bio ? [...data.bio].reverse() : [];
+  const reversed = [...items].reverse();
 
   return (
     <>
@@ -70,3 +66,5 @@ const Bio = () => {
 };
 
 export default Bio;
+
+export type { BioType };

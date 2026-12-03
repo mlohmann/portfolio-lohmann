@@ -1,4 +1,5 @@
 import { Fragment } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { imageUrl } from "@/data/images";
 import { imagePresentation } from "@/data/imagePresentation";
@@ -21,7 +22,7 @@ import {
 import { PressLink } from "./PressTypography";
 import PressTitle from "./PressTitle";
 import VideoContainer from "./VideoContainer";
-import { ErrorDisplay } from "@/components/ErrorDisplay";
+import { RouteErrorState } from "@/components/ErrorDisplay";
 import Seo from "@/seo";
 import styled from "styled-components";
 import { colors, effects, sizes, typography } from "@/style";
@@ -109,6 +110,7 @@ const getVideoSource = (markup: string) => {
 
 /** Lists press coverage and its associated images, video embeds, and links. */
 const Press = () => {
+  const queryClient = useQueryClient();
   const { data, isLoading, error } = useContent<{ articles: Article[] }>(
     "press",
   );
@@ -125,7 +127,17 @@ const Press = () => {
     return (
       <ContentWrapper>
         {seo}
-        <ErrorDisplay>{error.toString()}</ErrorDisplay>
+        <RouteErrorState
+          id="press-error-title"
+          title="Press coverage could not be loaded"
+          message="Please try again, or connect with me on LinkedIn."
+          onRetry={() => {
+            void queryClient.resetQueries({
+              queryKey: ["json", "press"],
+              exact: true,
+            });
+          }}
+        />
       </ContentWrapper>
     );
   }

@@ -49,8 +49,7 @@ class ErrorBoundary extends Component<Props, State> {
 
       return (
         <ErrorDisplay>
-          {this.state.error?.message ||
-            "Something went wrong. Please try refreshing the page."}
+          Something went wrong. Please try refreshing the page.
         </ErrorDisplay>
       );
     }
