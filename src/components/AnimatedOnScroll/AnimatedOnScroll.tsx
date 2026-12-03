@@ -49,11 +49,7 @@ const AnimatedOnScroll = ({ children, animationIn, delay }: Props) => {
     <div
       ref={elementRef}
       style={delay === undefined ? undefined : { animationDelay: `${delay}s` }}
-      className={`scroll-animation${
-        visible
-          ? ` animate__animated ${animationIn} animate__${animationIn}`
-          : ""
-      }`}
+      className={`scroll-animation${visible ? ` is-visible ${animationIn}` : ""}`}
     >
       {children}
     </div>

@@ -8,7 +8,7 @@ import { useAppStoreContext } from "./hooks/useAppStoreContext";
 const StyledMain = styled.main.withConfig({
   shouldForwardProp: (prop) => prop !== "showmenu",
 })<{ showmenu?: boolean }>`
-  min-height: 100vh;
+  position: relative;
   min-height: 100dvh;
 
   &:before {

@@ -1,4 +1,4 @@
-import { memo, useMemo } from "react";
+import { useMemo } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { getRouteApi } from "@tanstack/react-router";
 
@@ -398,6 +398,6 @@ const Project = () => {
   );
 };
 
-export default memo(Project);
+export default Project;
 
 export type { ProjectType };

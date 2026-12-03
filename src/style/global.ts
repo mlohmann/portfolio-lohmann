@@ -21,11 +21,10 @@ const GlobalStyle = createGlobalStyle`
         overflow-x: hidden;
     }
     p {
-        text-wrap: balance;
+        text-wrap: pretty;
     }
     *{ 
         box-sizing: border-box;
-        position: relative;
         margin: 0; 
         padding: 0; 
     }

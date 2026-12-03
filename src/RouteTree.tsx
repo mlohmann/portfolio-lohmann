@@ -12,7 +12,6 @@ import {
   RouteFocusHandler,
 } from "./components";
 import AppWrapper from "./AppWrapper";
-import Content from "./Content";
 import Main from "./Main";
 import AppStore from "./AppStore";
 // Build-time rendering needs the homepage synchronously; other routes stay lazy.
@@ -50,20 +49,18 @@ function RootLayout() {
       <AppStore>
         <AppWrapper>
           <GlobalStyle />
-          <Content>
-            <Main id="main">
-              <RouteFocusHandler pathname={pathname}>
-                <ErrorBoundary key={pathname}>
-                  <Suspense fallback={<Loading />}>
-                    <Outlet />
-                  </Suspense>
-                </ErrorBoundary>
-              </RouteFocusHandler>
-            </Main>
-            <Footer />
-            <Navigation />
-            <RouteAnnouncer />
-          </Content>
+          <Main id="main">
+            <RouteFocusHandler pathname={pathname}>
+              <ErrorBoundary key={pathname}>
+                <Suspense fallback={<Loading />}>
+                  <Outlet />
+                </Suspense>
+              </ErrorBoundary>
+            </RouteFocusHandler>
+          </Main>
+          <Footer />
+          <Navigation />
+          <RouteAnnouncer />
         </AppWrapper>
       </AppStore>
     </QueryClientProvider>

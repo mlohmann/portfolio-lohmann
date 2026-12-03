@@ -7,6 +7,7 @@ import type { Direction } from "@/types";
 const LinkWrapper = styled(Link).withConfig({
   shouldForwardProp: (prop) => prop !== "direction",
 })<Direction>`
+  position: relative;
   display: block;
   perspective: 1000px;
 

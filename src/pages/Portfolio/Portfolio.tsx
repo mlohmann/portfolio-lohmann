@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { memo, useMemo } from "react";
+import { useMemo } from "react";
 
 import { useContent } from "@/hooks";
 import Seo from "@/seo";
@@ -118,4 +118,4 @@ const Portfolio = () => {
   );
 };
 
-export default memo(Portfolio);
+export default Portfolio;

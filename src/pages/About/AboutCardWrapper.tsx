@@ -8,6 +8,7 @@ import type { LayoutType } from "@/types";
 const AboutCardWrapper = styled.div.withConfig({
   shouldForwardProp: (prop) => prop !== "displayLayout",
 })<LayoutType>`
+  position: relative;
   color: ${colors.textSecondary};
   background: ${colors.backgroundSecondary};
   padding: ${sizes.spacing.md}px;

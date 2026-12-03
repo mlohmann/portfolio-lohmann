@@ -1,10 +1,11 @@
 /* Document defaults shared by the static homepage and client-rendered routes. */
 :root {
   color-scheme: dark;
+  --focus-ring-color: #e63746;
 }
 
 :focus-visible {
-  outline: 2px solid #e63746;
+  outline: 2px solid var(--focus-ring-color);
   outline-offset: 4px;
 }
 
@@ -39,6 +40,7 @@ img {
 
 /* React reveals these wrappers when observed; static homepage content is visible immediately. */
 .scroll-animation {
+  position: relative;
   opacity: 0;
 }
 
@@ -65,7 +67,7 @@ img {
 }
 
 /* Minimal animation primitives used by AnimatedOnScroll and project-defined keyframes. */
-.animate__animated {
+.scroll-animation.is-visible {
   animation-duration: 1s;
   animation-fill-mode: both;
 }
@@ -79,16 +81,16 @@ img {
   }
 }
 
-.animate__fadeIn {
+.fadeIn {
   animation-name: fadeIn;
 }
 
 @media print, (prefers-reduced-motion: reduce) {
   .scroll-animation,
-  .animate__animated,
+  .scroll-animation.is-visible,
   .fadeInUpMedium,
   .fadeInScaleX,
-  .animate__fadeIn {
+  .fadeIn {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
@@ -142,7 +144,7 @@ img {
   [data-prerendered] #site-navigation[aria-hidden="false"] li {
     transition: none !important;
   }
-  .animate__animated {
+  .scroll-animation.is-visible {
     animation: none !important;
     opacity: 1;
     transform: none;

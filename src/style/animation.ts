@@ -6,7 +6,7 @@ const animation = {
   transition: "0.5s",
   slow: "0.7s",
   drawer: "0.8s",
-  focus: "1s",
+  focus: "0.2s",
   entranceDistance: "200px",
   delay: 0.5,
   stagger: 0.1,
