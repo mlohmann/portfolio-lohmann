@@ -88,7 +88,9 @@ const Navigation = () => {
     const { signal } = controller;
 
     const main = document.getElementById("main");
+    const footer = document.querySelector("footer");
     main?.toggleAttribute("inert", Boolean(showmenu));
+    footer?.toggleAttribute("inert", Boolean(showmenu));
     menuRef.current?.toggleAttribute("inert", !showmenu);
 
     if (showmenu) {
@@ -133,6 +135,7 @@ const Navigation = () => {
       // One abort removes every listener registered during this open-menu effect.
       controller.abort();
       main?.removeAttribute("inert");
+      footer?.removeAttribute("inert");
     };
   }, [showmenu, handleClickOutside, handleMenuToggle]);
 

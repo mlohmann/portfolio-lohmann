@@ -56,11 +56,11 @@ function RootLayout() {
                 <ErrorBoundary key={pathname}>
                   <Suspense fallback={<Loading />}>
                     <Outlet />
-                    <Footer />
                   </Suspense>
                 </ErrorBoundary>
               </RouteFocusHandler>
             </Main>
+            <Footer />
             <Navigation />
             <RouteAnnouncer />
           </Content>
