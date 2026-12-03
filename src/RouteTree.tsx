@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { createRootRoute, createRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
@@ -23,20 +23,22 @@ const Press = lazy(() => import("./pages/Press"));
 const Project = lazy(() => import("./pages/Project"));
 const Error404 = lazy(() => import("./pages/Error404"));
 
-// Reuse one client so route-level queries share cache and retry policy.
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 5 * 60 * 1000,
-      gcTime: 10 * 60 * 1000,
-      refetchOnWindowFocus: false,
-      retry: 1,
+/** Creates an isolated QueryClient per application mount (browser, SSR, or test). */
+const createQueryClient = () =>
+  new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 5 * 60 * 1000,
+        gcTime: 10 * 60 * 1000,
+        refetchOnWindowFocus: false,
+        retry: 1,
+      },
     },
-  },
-});
+  });
 
 /** Renders the common shell and the active route inside shared providers. */
 function RootLayout() {
+  const [queryClient] = useState(createQueryClient);
   const pathname = useRouterState({
     // The requested location can change while the previous Outlet is still mounted.
     select: (state) =>
