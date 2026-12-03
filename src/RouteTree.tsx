@@ -9,6 +9,7 @@ import {
   Loading,
   ErrorBoundary,
   RouteAnnouncer,
+  RouteAnnouncerProvider,
   RouteFocusHandler,
 } from "./components";
 import AppWrapper from "./AppWrapper";
@@ -47,21 +48,23 @@ function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <AppStore>
-        <AppWrapper>
-          <GlobalStyle />
-          <Main id="main">
-            <RouteFocusHandler pathname={pathname}>
-              <ErrorBoundary key={pathname}>
-                <Suspense fallback={<Loading />}>
-                  <Outlet />
-                </Suspense>
-              </ErrorBoundary>
-            </RouteFocusHandler>
-          </Main>
-          <Footer />
-          <Navigation />
-          <RouteAnnouncer />
-        </AppWrapper>
+        <RouteAnnouncerProvider>
+          <AppWrapper>
+            <GlobalStyle />
+            <Main id="main">
+              <RouteFocusHandler pathname={pathname}>
+                <ErrorBoundary key={pathname}>
+                  <Suspense fallback={<Loading />}>
+                    <Outlet />
+                  </Suspense>
+                </ErrorBoundary>
+              </RouteFocusHandler>
+            </Main>
+            <Footer />
+            <Navigation />
+            <RouteAnnouncer />
+          </AppWrapper>
+        </RouteAnnouncerProvider>
       </AppStore>
     </QueryClientProvider>
   );

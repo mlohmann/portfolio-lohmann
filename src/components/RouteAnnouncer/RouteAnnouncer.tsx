@@ -1,32 +1,67 @@
-import { useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { ReactNode } from "react";
 
 import { VisuallyHidden } from "../Typography";
 
-let listeners: Array<(text: string) => void> = [];
+type RouteAnnouncerContextValue = {
+  announcement: string;
+  announce: (text: string) => void;
+};
 
-/** Programmatically triggers a polite route change announcement for assistive technologies. */
-function announceRoute(text: string) {
-  listeners.forEach((listener) => listener(text));
-}
+const RouteAnnouncerContext = createContext<RouteAnnouncerContextValue>({
+  announcement: "",
+  announce: () => {},
+});
+
+/** Scopes route announcements to one React tree rather than module-global listeners. */
+const RouteAnnouncerProvider = ({ children }: { children: ReactNode }) => {
+  const [announcement, setAnnouncement] = useState("");
+  const frameRef = useRef<number | null>(null);
+
+  const announce = useCallback((text: string) => {
+    if (frameRef.current !== null) {
+      cancelAnimationFrame(frameRef.current);
+    }
+    // Clear briefly first so consecutive identical titles still announce reliably.
+    setAnnouncement("");
+    frameRef.current = requestAnimationFrame(() => {
+      frameRef.current = null;
+      setAnnouncement(text ? `Navigated to ${text}` : "");
+    });
+  }, []);
+
+  useEffect(
+    () => () => {
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+      }
+    },
+    [],
+  );
+
+  const value = useMemo(
+    () => ({ announcement, announce }),
+    [announcement, announce],
+  );
+
+  return (
+    <RouteAnnouncerContext.Provider value={value}>
+      {children}
+    </RouteAnnouncerContext.Provider>
+  );
+};
 
 /** Accessible live region that announces page title changes after client-side navigation. */
 const RouteAnnouncer = () => {
-  const [announcement, setAnnouncement] = useState("");
-
-  useEffect(() => {
-    const handler = (text: string) => {
-      // Clear briefly first so consecutive identical titles still announce reliably.
-      setAnnouncement("");
-      requestAnimationFrame(() => {
-        setAnnouncement(text ? `Navigated to ${text}` : "");
-      });
-    };
-    listeners.push(handler);
-    return () => {
-      listeners = listeners.filter((l) => l !== handler);
-    };
-  }, []);
+  const { announcement } = useContext(RouteAnnouncerContext);
 
   return (
     <VisuallyHidden
@@ -51,6 +86,7 @@ function RouteFocusHandler({
   pathname: string;
   children: ReactNode;
 }) {
+  const { announce } = useContext(RouteAnnouncerContext);
   const isInitialMount = useRef(true);
 
   useEffect(() => {
@@ -60,7 +96,6 @@ function RouteFocusHandler({
     }
 
     let observer: MutationObserver | null = null;
-
     let announceTimer: ReturnType<typeof setTimeout> | null = null;
 
     const focusTarget = () => {
@@ -76,7 +111,7 @@ function RouteFocusHandler({
         // Defer announcement until passive Seo effects have updated document.title.
         if (announceTimer) clearTimeout(announceTimer);
         announceTimer = setTimeout(() => {
-          announceRoute(document.title || heading.textContent?.trim() || "");
+          announce(document.title || heading.textContent?.trim() || "");
         }, 0);
         return true;
       }
@@ -111,11 +146,10 @@ function RouteFocusHandler({
         observer.disconnect();
       }
     };
-  }, [pathname]);
+  }, [pathname, announce]);
 
   return <>{children}</>;
 }
 
-export { RouteAnnouncer, RouteFocusHandler };
+export { RouteAnnouncer, RouteAnnouncerProvider, RouteFocusHandler };
 
-export { announceRoute };
