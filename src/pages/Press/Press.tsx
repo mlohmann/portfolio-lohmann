@@ -20,7 +20,7 @@ import {
   Loading,
   VisuallyHidden,
 } from "@/components";
-import { PressLink } from "./PressTypography";
+import { CoverageItem, PressLink, SourceCredit } from "./PressTypography";
 import PressTitle from "./PressTitle";
 import VideoContainer from "./VideoContainer";
 import { RouteErrorState } from "@/components/ErrorDisplay";
@@ -222,32 +222,24 @@ const Press = () => {
         </Column>
         <Column $desktop={7} $largeDesktop={7}>
           {links.map(({ url, title, source }) => (
-            <Fragment key={url || title}>
-              <Row pretty={true}>
-                <AnimatedOnScroll animationIn="fadeInUpMedium">
-                  {isWebLink(url) ? (
-                    <PressLink
-                      href={url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {title}
-                    </PressLink>
-                  ) : (
-                    <Paragraph>{title}</Paragraph>
-                  )}
-                </AnimatedOnScroll>
-              </Row>
-              <Row>
-                <AnimatedOnScroll animationIn="fadeInUpMedium">
+            <CoverageItem key={url || title}>
+              <AnimatedOnScroll animationIn="fadeInUpMedium">
+                <Row pretty>
                   <div>
-                    <Spacer size="sm" />
-                    {source && <Paragraph>{`- ${source}`}</Paragraph>}
-                    <Spacer />
+                    {isWebLink(url) ? (
+                      <PressLink href={url} target="_blank" rel="noopener noreferrer">
+                        {title}
+                      </PressLink>
+                    ) : (
+                      <Paragraph>{title}</Paragraph>
+                    )}
                   </div>
-                </AnimatedOnScroll>
-              </Row>
-            </Fragment>
+                </Row>
+                <Spacer size="sm" />
+                {source && <SourceCredit>- {source}</SourceCredit>}
+                <Spacer />
+              </AnimatedOnScroll>
+            </CoverageItem>
           ))}
         </Column>
       </Row>

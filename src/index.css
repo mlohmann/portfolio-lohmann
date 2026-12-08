@@ -69,7 +69,8 @@ img {
 
 /* Minimal animation primitives used by AnimatedOnScroll and project-defined keyframes. */
 .scroll-animation.is-visible {
-  animation-duration: 1s;
+  --entrance-duration: 1s;
+  animation-duration: var(--entrance-duration);
   animation-fill-mode: both;
 }
 
