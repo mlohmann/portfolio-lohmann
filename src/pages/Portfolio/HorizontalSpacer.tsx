@@ -14,7 +14,8 @@ const HorizontalSpacer = styled.div.attrs({ "aria-hidden": true })`
     opacity: 0;
 
     [data-title-settled="true"] & {
-      animation: fadeInScaleX 1s both;
+      opacity: 1;
+      animation: fadeInScaleX 0.5s backwards;
     }
 
     /* The title appears immediately when viewport observation is unavailable. */

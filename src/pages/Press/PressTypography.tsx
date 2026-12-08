@@ -25,7 +25,7 @@ const CoverageItem = styled.div`
 const SourceCredit = styled(Paragraph)`
   @media screen and (prefers-reduced-motion: no-preference) {
     .is-visible.fadeInUpMedium & {
-      animation: fadeIn ${animation.fast} both;
+      animation: fadeIn ${animation.fast} backwards;
       animation-delay: calc(var(--entrance-delay) + var(--stagger-delay, 0s) + var(--entrance-duration));
     }
   }

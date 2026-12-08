@@ -318,6 +318,13 @@ test("fade-ups entering together have ordered delays on static and client-render
       items.map((item) => parseFloat(getComputedStyle(item).animationDelay)),
     );
     assert.ok(delays[1] > delays[0], path);
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll(".is-visible.fadeInUpMedium")].every((item) =>
+        item.getAnimations().length === 0 &&
+        getComputedStyle(item).opacity === "1" &&
+        getComputedStyle(item).transform === "none",
+      ),
+    );
   }
 });
 

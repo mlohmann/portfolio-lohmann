@@ -7,8 +7,8 @@ const animation = {
   slow: "0.7s",
   drawer: "0.8s",
   focus: "0.2s",
-  entranceDistance: "200px",
-  delay: 0.5,
+  entranceDistance: "32px",
+  delay: 0,
   stagger: 0.1,
   ease: {
     standard: "cubic-bezier(0.2, 1, 0.3, 1)",

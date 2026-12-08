@@ -69,9 +69,10 @@ img {
 
 /* Minimal animation primitives used by AnimatedOnScroll and project-defined keyframes. */
 .scroll-animation.is-visible {
-  --entrance-duration: 1s;
+  --entrance-duration: 0.5s;
+  opacity: 1;
   animation-duration: var(--entrance-duration);
-  animation-fill-mode: both;
+  animation-fill-mode: backwards;
 }
 
 @keyframes fadeIn {
@@ -112,7 +113,6 @@ img {
 }
 
 .fadeInUpMedium {
-  opacity: 0;
   animation-name: fadeInUpMedium;
   animation-delay: calc(var(--entrance-delay) + var(--stagger-delay, 0s));
 }
@@ -130,7 +130,6 @@ img {
 }
 
 .fadeInScaleX {
-  opacity: 0;
   animation-name: fadeInScaleX;
   animation-delay: var(--entrance-delay);
 }
