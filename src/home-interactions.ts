@@ -1,3 +1,7 @@
+import { observeEntrance } from "./components/AnimatedOnScroll/observeEntrance";
+
+document.querySelectorAll<HTMLElement>("[data-entrance]").forEach(observeEntrance);
+
 /** Enhances the static homepage with current-year text and accessible menu controls. */
 // The homepage does not mount React, so refresh values captured at build time here.
 document

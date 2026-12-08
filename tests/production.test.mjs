@@ -308,6 +308,19 @@ test("direct routes render their React content and preserve the not-found view",
   }
 });
 
+test("fade-ups entering together have ordered delays on static and client-rendered pages", async (t) => {
+  const page = await newPage(t);
+  await page.setViewport({ width: 1440, height: 1000 });
+  for (const path of ["/", "/does-not-exist"]) {
+    await page.goto(origin + path);
+    await page.waitForFunction(() => document.querySelectorAll(".is-visible.fadeInUpMedium").length >= 2);
+    const delays = await page.$$eval(".is-visible.fadeInUpMedium", (items) =>
+      items.map((item) => parseFloat(getComputedStyle(item).animationDelay)),
+    );
+    assert.ok(delays[1] > delays[0], path);
+  }
+});
+
 test("project navigation respects reduced motion, including hover previews", async (t) => {
   const page = await newPage(t);
   await page.setViewport({ width: 1440, height: 900 });

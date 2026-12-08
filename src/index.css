@@ -44,7 +44,8 @@ img {
   opacity: 0;
 }
 
-[data-prerendered] .scroll-animation {
+[data-prerendered] .scroll-animation,
+.scroll-animation.entrance-immediate {
   opacity: 1;
 }
 
@@ -112,7 +113,7 @@ img {
 .fadeInUpMedium {
   opacity: 0;
   animation-name: fadeInUpMedium;
-  animation-delay: var(--entrance-delay);
+  animation-delay: calc(var(--entrance-delay) + var(--stagger-delay, 0s));
 }
 
 @keyframes fadeInScaleX {
