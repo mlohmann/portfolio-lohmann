@@ -25,27 +25,6 @@ import PressTitle from "./PressTitle";
 import VideoContainer from "./VideoContainer";
 import { RouteErrorState } from "@/components/ErrorDisplay";
 import Seo from "@/seo";
-import styled from "styled-components";
-import { colors, effects, sizes, typography } from "@/style";
-
-/** Visible, keyboard-accessible collapsible details for video transcript and description. */
-const TranscriptDetails = styled.details`
-  margin-top: ${sizes.spacing.sm}px;
-  color: ${colors.textPrimary};
-
-  summary {
-    cursor: pointer;
-    font-size: ${typography.sizing.small};
-    color: ${colors.fadedWhite};
-    user-select: none;
-    padding: 4px 0;
-    ${effects.focus}
-
-    &:hover {
-      color: ${colors.highlight};
-    }
-  }
-`;
 
 /** External article destination and publication label for a press entry. */
 type SiteLink = {
@@ -56,11 +35,9 @@ type SiteLink = {
   source: string;
 };
 
-/** Text alternatives supplied alongside a video, in the same order as its embed. */
+/** Optional title for the corresponding video embed. */
 type VideoDetail = {
   title?: string;
-  audioDescription?: string;
-  transcript?: string;
 };
 
 /** Optional media and metadata attached to each press article. */
@@ -218,24 +195,6 @@ const Press = () => {
                       allowFullScreen
                     />
                   </VideoContainer>
-                  {detail?.audioDescription && (
-                    <TranscriptDetails>
-                      <summary>Video description</summary>
-                      <Paragraph style={{ marginTop: "0.5rem" }}>
-                        {detail.audioDescription}
-                      </Paragraph>
-                    </TranscriptDetails>
-                  )}
-                  {detail?.transcript && (
-                    <TranscriptDetails>
-                      <summary>Transcript</summary>
-                      <Paragraph
-                        style={{ whiteSpace: "pre-line", marginTop: "0.5rem" }}
-                      >
-                        {detail.transcript}
-                      </Paragraph>
-                    </TranscriptDetails>
-                  )}
                   {idx < videos.length - 1 && <Spacer size="md" />}
                 </Fragment>
               ) : null;
