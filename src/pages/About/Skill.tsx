@@ -2,11 +2,11 @@ import { Column, ListItem, Spacer } from "@/components";
 import { AnimatedOnScroll } from "@/components";
 import type { SkillType } from "./Skills";
 
-/** Maps one skill record to an animated grid cell. */
-const Skill = (s: SkillType) => (
-  <Column $desktop="6-12" $largeDesktop="3-9" key={s.skill}>
+/** Renders one skill record as an animated grid cell. */
+const Skill = ({ skill }: SkillType) => (
+  <Column $desktop="6-12" $largeDesktop="3-9">
     <AnimatedOnScroll animationIn="fadeInUpMedium">
-      <ListItem>{s.skill}</ListItem>
+      <ListItem>{skill}</ListItem>
       <Spacer />
     </AnimatedOnScroll>
   </Column>

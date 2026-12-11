@@ -1,11 +1,8 @@
-# Lohmann Design System (LDS)
+# Design System & Token Reference
 
-> A Minimalist Design Engineering Portfolio System built for narrative clarity, responsive rigor, and strict accessibility.
+Token definitions, typography, layout metrics, motion curves, and accessibility conventions for `portfolio-lohmann`.
 
-[![Design Tokens](https://img.shields.io/badge/Design%20Tokens-100%25%20Strict-E13C47?style=flat-square)](src/style)
-[![WCAG](https://img.shields.io/badge/Accessibility-WCAG%202.1%20AA%20%2F%20AAA-brightgreen?style=flat-square)](https://www.w3.org/WAI/WCAG21/quickref/)
-[![Storybook](https://img.shields.io/badge/Storybook-Living%20Styleguide-FF4785?style=flat-square)](storybook-static/index.html)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x%20Strict-blue?style=flat-square)](tsconfig.json)
+All tokens live in [`src/style/`](./src/style) and are documented interactively in Storybook (`npm run storybook`).
 
 ---
 
@@ -42,7 +39,7 @@ The Lohmann Design System is a **Minimalist Design Engineering Portfolio System*
 - **Asymmetric Tension**: Bold serif headlines counterbalanced against geometric condensed sans-serif navigation, anchored by ample whitespace and strict grid boundaries.
 - **Content as Hero**: Typography and project imagery carry the interface without ornamental gradients, faux skeuomorphism, or unnecessary chrome.
 - **Monochrome Foundation + Imperial Accent**: A deliberate, high-contrast monochrome canvas (`#000000` / `#ffffff`) punctuated with an authoritative flash of **Imperial Red** (`#e63746`).
-- **Zero Magic Numbers**: All dimensions, scales, margins, timings, and z-indexes flow deterministically from centralized tokens in [`src/style/`](./src/style).
+- **Centralized Tokens**: Shared colors, type scales, spacing steps, breakpoints, timings, and z-indexes live in [`src/style/`](./src/style).
 
 ---
 
@@ -64,8 +61,8 @@ The design token system is tiered into three levels:
                            ▼
 ┌────────────────────────────────────────────────────────┐
 │ 3. COMPONENT IMPLEMENTATIONS                           │
-│    Components strictly consume semantic tokens         │
-│    (styled-components, zero hardcoded magic numbers)   │
+│    Styled-components consume shared semantic tokens    │
+│    from src/style/                                     │
 └────────────────────────────────────────────────────────┘
 ```
 

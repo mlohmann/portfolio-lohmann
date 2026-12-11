@@ -308,6 +308,26 @@ test("direct routes render their React content and preserve the not-found view",
   }
 });
 
+test("fade-ups entering together have ordered delays on static and client-rendered pages", async (t) => {
+  const page = await newPage(t);
+  await page.setViewport({ width: 1440, height: 1000 });
+  for (const path of ["/", "/does-not-exist"]) {
+    await page.goto(origin + path);
+    await page.waitForFunction(() => document.querySelectorAll(".is-visible.fadeInUpMedium").length >= 2);
+    const delays = await page.$$eval(".is-visible.fadeInUpMedium", (items) =>
+      items.map((item) => parseFloat(getComputedStyle(item).animationDelay)),
+    );
+    assert.ok(delays[1] > delays[0], path);
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll(".is-visible.fadeInUpMedium")].every((item) =>
+        item.getAnimations().length === 0 &&
+        getComputedStyle(item).opacity === "1" &&
+        getComputedStyle(item).transform === "none",
+      ),
+    );
+  }
+});
+
 test("project navigation respects reduced motion, including hover previews", async (t) => {
   const page = await newPage(t);
   await page.setViewport({ width: 1440, height: 900 });
@@ -535,4 +555,53 @@ test("failed portfolio artwork exposes its native alternative text", async (t) =
     opacity: "1",
     color: "rgb(255, 255, 255)",
   });
+});
+
+test("Press source credits fade in after their own title settles", async (t) => {
+  const page = await newPage(t);
+  for (const width of [390, 1440]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(origin + "/press");
+    const selector = 'main a[href*="www.cnn.com"]';
+    await page.waitForSelector(selector);
+    await page.$eval(selector, (title) => title.scrollIntoView({ block: "center" }));
+    await page.waitForFunction((selector) =>
+      document.querySelector(selector)?.closest(".is-visible"), {}, selector);
+    const timing = await page.$eval(selector, (title) => {
+      const group = title.closest(".is-visible");
+      const credit = group.querySelector("p");
+      const entrance = group.getAnimations()[0].effect.getComputedTiming();
+      const fade = credit.getAnimations()[0].effect.getComputedTiming();
+      return {
+        text: credit.textContent,
+        afterTitle: fade.delay >= entrance.endTime,
+        belowTitle: credit.getBoundingClientRect().top >= title.getBoundingClientRect().bottom,
+      };
+    });
+    assert.deepEqual(timing, { text: "- CNN", afterTitle: true, belowTitle: true });
+  }
+});
+
+test("each Portfolio divider waits for its title animation to finish", async (t) => {
+  const page = await newPage(t);
+  for (const width of [390, 1440]) {
+    await page.setViewport({ width, height: 900 });
+    await page.goto(origin + "/portfolio");
+    await page.addStyleTag({ content: '[data-title-settled] .fadeInUpMedium { animation-play-state: paused; }' });
+    const row = '[data-title-settled]:has(a[href="/portfolio/project/puma"])';
+    await page.waitForSelector(row);
+    await page.$eval(row, (item) => item.scrollIntoView({ block: "center" }));
+    await page.waitForSelector(row + " .is-visible.fadeInUpMedium");
+    const before = await page.$eval(row, (item) => {
+      const rule = item.querySelector('div[aria-hidden="true"]');
+      const opacity = getComputedStyle(rule).opacity;
+      item.querySelector(".fadeInUpMedium").getAnimations()[0].finish();
+      return opacity;
+    });
+    assert.equal(before, "0");
+    await page.waitForFunction((selector) => {
+      const item = document.querySelector(selector);
+      return getComputedStyle(item.querySelector('div[aria-hidden="true"]')).animationName === "fadeInScaleX";
+    }, {}, row);
+  }
 });

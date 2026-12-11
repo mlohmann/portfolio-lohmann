@@ -1,10 +1,11 @@
 /* Document defaults shared by the static homepage and client-rendered routes. */
 :root {
   color-scheme: dark;
+  --focus-ring-color: #e63746;
 }
 
 :focus-visible {
-  outline: 2px solid #e63746;
+  outline: 2px solid var(--focus-ring-color);
   outline-offset: 4px;
 }
 
@@ -39,14 +40,22 @@ img {
 
 /* React reveals these wrappers when observed; static homepage content is visible immediately. */
 .scroll-animation {
+  position: relative;
   opacity: 0;
 }
 
-[data-prerendered] .scroll-animation {
+[data-prerendered] .scroll-animation,
+.scroll-animation.entrance-immediate {
   opacity: 1;
 }
 
 /* Native homepage controls update ARIA state instead of generating React style variants. */
+[data-prerendered] #main[data-menu-open]::before {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+}
+
 [data-prerendered] #site-navigation[aria-hidden="false"],
 [data-prerendered] #site-navigation[aria-hidden="false"] ul,
 [data-prerendered] #site-navigation[aria-hidden="false"] li {
@@ -59,9 +68,11 @@ img {
 }
 
 /* Minimal animation primitives used by AnimatedOnScroll and project-defined keyframes. */
-.animate__animated {
-  animation-duration: 1s;
-  animation-fill-mode: both;
+.scroll-animation.is-visible {
+  --entrance-duration: 0.5s;
+  opacity: 1;
+  animation-duration: var(--entrance-duration);
+  animation-fill-mode: backwards;
 }
 
 @keyframes fadeIn {
@@ -73,16 +84,16 @@ img {
   }
 }
 
-.animate__fadeIn {
+.fadeIn {
   animation-name: fadeIn;
 }
 
 @media print, (prefers-reduced-motion: reduce) {
   .scroll-animation,
-  .animate__animated,
+  .scroll-animation.is-visible,
   .fadeInUpMedium,
   .fadeInScaleX,
-  .animate__fadeIn {
+  .fadeIn {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
@@ -102,9 +113,8 @@ img {
 }
 
 .fadeInUpMedium {
-  opacity: 0;
   animation-name: fadeInUpMedium;
-  animation-delay: var(--entrance-delay);
+  animation-delay: calc(var(--entrance-delay) + var(--stagger-delay, 0s));
 }
 
 @keyframes fadeInScaleX {
@@ -120,7 +130,6 @@ img {
 }
 
 .fadeInScaleX {
-  opacity: 0;
   animation-name: fadeInScaleX;
   animation-delay: var(--entrance-delay);
 }
@@ -136,7 +145,7 @@ img {
   [data-prerendered] #site-navigation[aria-hidden="false"] li {
     transition: none !important;
   }
-  .animate__animated {
+  .scroll-animation.is-visible {
     animation: none !important;
     opacity: 1;
     transform: none;

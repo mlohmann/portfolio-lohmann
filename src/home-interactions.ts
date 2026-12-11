@@ -1,3 +1,7 @@
+import { observeEntrance } from "./components/AnimatedOnScroll/observeEntrance";
+
+document.querySelectorAll<HTMLElement>("[data-entrance]").forEach(observeEntrance);
+
 /** Enhances the static homepage with current-year text and accessible menu controls. */
 // The homepage does not mount React, so refresh values captured at build time here.
 document
@@ -8,6 +12,7 @@ document
 
 const menu = document.getElementById("site-navigation");
 const main = document.getElementById("main");
+const footer = document.querySelector("footer");
 const opener = document.querySelector<HTMLButtonElement>(
   'button[aria-controls="site-navigation"]',
 );
@@ -21,9 +26,18 @@ if (menu && opener && closer) {
     menu.setAttribute("aria-hidden", String(!open));
     menu.toggleAttribute("inert", !open);
     main?.toggleAttribute("inert", open);
+    main?.toggleAttribute("data-menu-open", open);
+    footer?.toggleAttribute("inert", open);
     opener.setAttribute("aria-expanded", String(open));
-    if (open) menu.setAttribute("aria-modal", "true");
-    else menu.removeAttribute("aria-modal");
+    if (open) {
+      menu.setAttribute("aria-modal", "true");
+      opener.setAttribute("tabindex", "-1");
+      opener.setAttribute("aria-hidden", "true");
+    } else {
+      menu.removeAttribute("aria-modal");
+      opener.removeAttribute("tabindex");
+      opener.removeAttribute("aria-hidden");
+    }
     (open ? closer : opener).focus();
   };
 
@@ -52,6 +66,7 @@ if (menu && opener && closer) {
     // Wrap focus at the two ends of the dialog rather than entering inert page content.
     if (event.key === "Tab") {
       const controls = menu.querySelectorAll<HTMLElement>("a[href], button");
+      if (!controls.length) return;
       const first = controls[0];
       const last = controls[controls.length - 1];
       if (event.shiftKey && document.activeElement === first) {

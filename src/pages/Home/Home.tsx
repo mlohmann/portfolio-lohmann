@@ -71,7 +71,7 @@ const Home = () => (
               </IntroSupport>
             </AnimatedOnScroll>
             <Spacer size="lg" />
-            <AnimatedOnScroll animationIn="fadeInUpMedium" delay={0.8}>
+            <AnimatedOnScroll animationIn="fadeInUpMedium">
               <HomeActions>
                 <IntroCTA to="/portfolio">
                   <span data-text="See My Work">See My Work</span>

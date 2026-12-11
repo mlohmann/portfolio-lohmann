@@ -5,10 +5,8 @@ import { sizes, colors, animation } from "./style";
 import { useAppStoreContext } from "./hooks/useAppStoreContext";
 
 /** Main-content surface whose pseudo-element dims the page while the menu is open. */
-const StyledMain = styled.main.withConfig({
-  shouldForwardProp: (prop) => prop !== "showmenu",
-})<{ showmenu?: boolean }>`
-  min-height: 100vh;
+const StyledMain = styled.main<{ $showmenu?: boolean }>`
+  position: relative;
   min-height: 100dvh;
 
   &:before {
@@ -24,8 +22,8 @@ const StyledMain = styled.main.withConfig({
     opacity: 0;
     transition: opacity ${animation.transition} linear;
 
-    ${({ showmenu }) =>
-      showmenu &&
+    ${({ $showmenu }) =>
+      $showmenu &&
       css`
         width: 100%;
         height: 100%;
@@ -52,7 +50,7 @@ interface MainProps {
 const Main: FC<MainProps> = ({ children, id }) => {
   const { showmenu } = useAppStoreContext();
   return (
-    <StyledMain showmenu={showmenu || undefined} id={id} tabIndex={-1}>
+    <StyledMain $showmenu={showmenu || undefined} id={id} tabIndex={-1}>
       {children}
     </StyledMain>
   );

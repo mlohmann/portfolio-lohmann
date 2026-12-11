@@ -18,5 +18,6 @@ describe("Home", () => {
     expect(linkedIn.getAttribute("href")).toBe(
       "https://www.linkedin.com/in/matt-lohmann/",
     );
+    expect(document.title).toBe("Matt Lohmann | Senior Frontend Engineer");
   });
 });

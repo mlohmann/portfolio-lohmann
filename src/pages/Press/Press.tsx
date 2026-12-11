@@ -1,4 +1,6 @@
+import { isWebLink } from "@/data/isWebLink";
 import { Fragment } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { imageUrl } from "@/data/images";
 import { imagePresentation } from "@/data/imagePresentation";
@@ -18,32 +20,11 @@ import {
   Loading,
   VisuallyHidden,
 } from "@/components";
-import { PressLink } from "./PressTypography";
+import { CoverageItem, PressLink, SourceCredit } from "./PressTypography";
 import PressTitle from "./PressTitle";
 import VideoContainer from "./VideoContainer";
-import { ErrorDisplay } from "@/components/ErrorDisplay";
+import { RouteErrorState } from "@/components/ErrorDisplay";
 import Seo from "@/seo";
-import styled from "styled-components";
-import { colors, effects, sizes, typography } from "@/style";
-
-/** Visible, keyboard-accessible collapsible details for video transcript and description. */
-const TranscriptDetails = styled.details`
-  margin-top: ${sizes.spacing.sm}px;
-  color: ${colors.textPrimary};
-
-  summary {
-    cursor: pointer;
-    font-size: ${typography.sizing.small};
-    color: ${colors.fadedWhite};
-    user-select: none;
-    padding: 4px 0;
-    ${effects.focus}
-
-    &:hover {
-      color: ${colors.highlight};
-    }
-  }
-`;
 
 /** External article destination and publication label for a press entry. */
 type SiteLink = {
@@ -54,11 +35,9 @@ type SiteLink = {
   source: string;
 };
 
-/** Text alternatives supplied alongside a video, in the same order as its embed. */
+/** Optional title for the corresponding video embed. */
 type VideoDetail = {
   title?: string;
-  audioDescription?: string;
-  transcript?: string;
 };
 
 /** Optional media and metadata attached to each press article. */
@@ -109,6 +88,7 @@ const getVideoSource = (markup: string) => {
 
 /** Lists press coverage and its associated images, video embeds, and links. */
 const Press = () => {
+  const queryClient = useQueryClient();
   const { data, isLoading, error } = useContent<{ articles: Article[] }>(
     "press",
   );
@@ -125,7 +105,17 @@ const Press = () => {
     return (
       <ContentWrapper>
         {seo}
-        <ErrorDisplay>{error.toString()}</ErrorDisplay>
+        <RouteErrorState
+          id="press-error-title"
+          title="Press coverage could not be loaded"
+          message="Please try again, or connect with me on LinkedIn."
+          onRetry={() => {
+            void queryClient.resetQueries({
+              queryKey: ["json", "press"],
+              exact: true,
+            });
+          }}
+        />
       </ContentWrapper>
     );
   }
@@ -205,24 +195,6 @@ const Press = () => {
                       allowFullScreen
                     />
                   </VideoContainer>
-                  {detail?.audioDescription && (
-                    <TranscriptDetails>
-                      <summary>Video description</summary>
-                      <Paragraph style={{ marginTop: "0.5rem" }}>
-                        {detail.audioDescription}
-                      </Paragraph>
-                    </TranscriptDetails>
-                  )}
-                  {detail?.transcript && (
-                    <TranscriptDetails>
-                      <summary>Transcript</summary>
-                      <Paragraph
-                        style={{ whiteSpace: "pre-line", marginTop: "0.5rem" }}
-                      >
-                        {detail.transcript}
-                      </Paragraph>
-                    </TranscriptDetails>
-                  )}
                   {idx < videos.length - 1 && <Spacer size="md" />}
                 </Fragment>
               ) : null;
@@ -250,28 +222,24 @@ const Press = () => {
         </Column>
         <Column $desktop={7} $largeDesktop={7}>
           {links.map(({ url, title, source }) => (
-            <Fragment key={url || title}>
-              <Row pretty={true}>
-                <AnimatedOnScroll animationIn="fadeInUpMedium">
-                  <PressLink
-                    href={url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {title}
-                  </PressLink>
-                </AnimatedOnScroll>
-              </Row>
-              <Row>
-                <AnimatedOnScroll animationIn="fadeInUpMedium">
+            <CoverageItem key={url || title}>
+              <AnimatedOnScroll animationIn="fadeInUpMedium">
+                <Row pretty>
                   <div>
-                    <Spacer size="sm" />
-                    {source && <Paragraph>{`- ${source}`}</Paragraph>}
-                    <Spacer />
+                    {isWebLink(url) ? (
+                      <PressLink href={url} target="_blank" rel="noopener noreferrer">
+                        {title}
+                      </PressLink>
+                    ) : (
+                      <Paragraph>{title}</Paragraph>
+                    )}
                   </div>
-                </AnimatedOnScroll>
-              </Row>
-            </Fragment>
+                </Row>
+                <Spacer size="sm" />
+                {source && <SourceCredit>- {source}</SourceCredit>}
+                <Spacer />
+              </AnimatedOnScroll>
+            </CoverageItem>
           ))}
         </Column>
       </Row>
