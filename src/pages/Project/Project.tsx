@@ -150,7 +150,7 @@ const Project = () => {
   // Inactive destinations remain readable metadata instead of clickable links.
   const launchURLSection = projectData ? (
     <>
-      <AnimatedOnScroll animationIn="fadeInUpMedium">
+      <AnimatedOnScroll animationIn="blurFadeIn">
         <AdditionalInfo as="h2">Address</AdditionalInfo>
         <Spacer />
       </AnimatedOnScroll>
@@ -160,7 +160,7 @@ const Project = () => {
 
             return (
               <AnimatedOnScroll
-                animationIn="fadeInUpMedium"
+                animationIn="blurFadeIn"
                 key={`link-${idx}`}
               >
                 {projectData.active === false ? (
@@ -186,11 +186,11 @@ const Project = () => {
 
   const projectDateSection = projectData?.projectDate ? (
     <>
-      <AnimatedOnScroll animationIn="fadeInUpMedium">
+      <AnimatedOnScroll animationIn="blurFadeIn">
         <AdditionalInfo as="h2">Date</AdditionalInfo>
         <Spacer />
       </AnimatedOnScroll>
-      <AnimatedOnScroll animationIn="fadeInUpMedium">
+      <AnimatedOnScroll animationIn="blurFadeIn">
         <ProjectDate>{projectData.projectDate}</ProjectDate>
         <HideDesktop>
           <Spacer size="xl" />
@@ -203,7 +203,7 @@ const Project = () => {
   ) : null;
 
   const kioskSection = (
-    <AnimatedOnScroll animationIn="fadeInUpMedium">
+    <AnimatedOnScroll animationIn="blurFadeIn">
       <ProjectNonSite>on site kiosk</ProjectNonSite>
       <HideDesktop>
         <Spacer size="lg" />
@@ -214,12 +214,12 @@ const Project = () => {
   const dutiesSection = projectData?.duties?.length ? (
     <Row>
       <Column $desktop={4} $largeDesktop={4}>
-        <AnimatedOnScroll animationIn="fadeInUpMedium">
+        <AnimatedOnScroll animationIn="blurFadeIn">
           <AdditionalInfo as="h2">Roles</AdditionalInfo>
         </AnimatedOnScroll>
       </Column>
       <Column $desktop={8} $largeDesktop={8}>
-        <AnimatedOnScroll animationIn="fadeInUpMedium">
+        <AnimatedOnScroll animationIn="blurFadeIn">
           <HideDesktop>
             <Spacer />
           </HideDesktop>
@@ -233,7 +233,7 @@ const Project = () => {
   const imagesSection = projectData?.images?.length ? (
     <Row>
       <Column $desktop={4} $largeDesktop={4}>
-        <AnimatedOnScroll animationIn="fadeInUpMedium">
+        <AnimatedOnScroll animationIn="blurFadeIn">
           <AdditionalInfo as="h2">Additional Screenshots</AdditionalInfo>
           <HideDesktop>
             <Spacer />
@@ -310,7 +310,7 @@ const Project = () => {
         <Row>
           <Column $desktop={5} $largeDesktop={5}>
             <GrowOne>
-              <AnimatedOnScroll animationIn="fadeInUpMedium">
+              <AnimatedOnScroll animationIn="blurFadeIn">
                 <HideDesktop>
                   <Spacer size="xl" />
                 </HideDesktop>
@@ -318,7 +318,7 @@ const Project = () => {
                 <ProjectNonSite>{client}</ProjectNonSite>
                 <Spacer />
               </AnimatedOnScroll>
-              <AnimatedOnScroll animationIn="fadeInUpMedium">
+              <AnimatedOnScroll animationIn="blurFadeIn">
                 <Paragraph>{text}</Paragraph>
                 <HideDesktop>
                   <Spacer size="xl" />
