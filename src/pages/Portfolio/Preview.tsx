@@ -66,7 +66,7 @@ const Preview = ({
             </FullWidth>
           </ColumnAlignEnd>
           <Column $largeDesktop="4-6" $desktop="4-6">
-            <AnimatedOnScroll animationIn="fadeInUpMedium">
+            <AnimatedOnScroll animationIn="blurFadeIn">
               <>
                 <HideDesktop>
                   <Spacer size="lg" />

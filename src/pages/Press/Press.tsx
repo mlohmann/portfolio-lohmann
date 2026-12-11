@@ -177,7 +177,7 @@ const Press = () => {
   ) => (
     <Row>
       <Column $desktop={5} $largeDesktop={5}>
-        <AnimatedOnScroll animationIn="fadeInUpMedium">
+        <AnimatedOnScroll animationIn="blurFadeIn">
           <div>
             <AdditionalInfo as="h3">Videos</AdditionalInfo>
             <HideDesktop>
@@ -239,7 +239,7 @@ const Press = () => {
     return (
       <Row>
         <Column $desktop={5} $largeDesktop={5}>
-          <AnimatedOnScroll animationIn="fadeInUpMedium">
+          <AnimatedOnScroll animationIn="blurFadeIn">
             <div>
               <AdditionalInfo as="h3">Articles</AdditionalInfo>
               <HideDesktop>
@@ -252,7 +252,7 @@ const Press = () => {
           {links.map(({ url, title, source }) => (
             <Fragment key={url || title}>
               <Row pretty={true}>
-                <AnimatedOnScroll animationIn="fadeInUpMedium">
+                <AnimatedOnScroll animationIn="blurFadeIn">
                   <PressLink
                     href={url}
                     target="_blank"
@@ -263,7 +263,7 @@ const Press = () => {
                 </AnimatedOnScroll>
               </Row>
               <Row>
-                <AnimatedOnScroll animationIn="fadeInUpMedium">
+                <AnimatedOnScroll animationIn="blurFadeIn">
                   <div>
                     <Spacer size="sm" />
                     {source && <Paragraph>{`- ${source}`}</Paragraph>}
@@ -305,7 +305,7 @@ const Press = () => {
             <Row>
               <Column $desktop={5} $largeDesktop={5}>
                 <GrowOne>
-                  <AnimatedOnScroll animationIn="fadeInUpMedium">
+                  <AnimatedOnScroll animationIn="blurFadeIn">
                     <PressTitle>{title}</PressTitle>
                   </AnimatedOnScroll>
                 </GrowOne>
@@ -315,7 +315,7 @@ const Press = () => {
                 {client && (
                   <div>
                     <Row>
-                      <AnimatedOnScroll animationIn="fadeInUpMedium">
+                      <AnimatedOnScroll animationIn="blurFadeIn">
                         <GrowOne>
                           <Paragraph>Client: {client}</Paragraph>
                         </GrowOne>
