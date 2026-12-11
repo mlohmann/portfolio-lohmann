@@ -120,21 +120,26 @@ jobs:
         with:
           name: ${{ needs.release-build.outputs.artifact-name }}
           path: release
-      - name: Upload release over explicit FTPS
+      - name: Install SFTP client
+        run: |
+          python3 -m venv "$RUNNER_TEMP/sftp-tools"
+          "$RUNNER_TEMP/sftp-tools/bin/python" -m pip install --quiet paramiko
+      - name: Upload release over SFTP
         env:
           FTPS_HOST: ${{ secrets.FTPS_HOST }}
           FTPS_USERNAME: ${{ secrets.FTPS_USERNAME }}
           FTPS_PASSWORD: ${{ secrets.FTPS_PASSWORD }}
           FTPS_DIRECTORY: ${{ vars.FTPS_DIRECTORY }}
         run: |
-          python3 - <<'PY'
-          import ftplib
+          "$RUNNER_TEMP/sftp-tools/bin/python" - <<'PY'
           import os
+          import posixpath
           import socket
-          import ssl
           import tarfile
           from pathlib import Path
           from uuid import uuid4
+
+          import paramiko
 
           settings = {}
           for name in ("FTPS_HOST", "FTPS_USERNAME", "FTPS_PASSWORD", "FTPS_DIRECTORY"):
@@ -149,18 +154,26 @@ jobs:
           if not (root / "index.html").is_file() or not (root / ".htaccess").is_file():
               raise SystemExit("::error::Release is missing index.html or .htaccess")
 
-          stage = "connect to the FTPS server on port 21"
+          stage = "connect and authenticate over SFTP on port 22"
+          client = paramiko.SSHClient()
+          client.set_missing_host_key_policy(paramiko.AutoAddPolicy())
           try:
-              with ftplib.FTP_TLS(context=ssl.create_default_context(), timeout=30) as ftp:
-                  ftp.connect(settings["FTPS_HOST"], port=21)
-                  stage = "negotiate explicit TLS"
-                  ftp.auth()
-                  stage = "authenticate the deployment account"
-                  ftp.login(settings["FTPS_USERNAME"], settings["FTPS_PASSWORD"])
-                  stage = "enable encrypted data transfers"
-                  ftp.prot_p()
+              client.connect(
+                  hostname=settings["FTPS_HOST"],
+                  port=22,
+                  username=settings["FTPS_USERNAME"],
+                  password=settings["FTPS_PASSWORD"],
+                  timeout=30,
+                  banner_timeout=30,
+                  auth_timeout=30,
+                  look_for_keys=False,
+                  allow_agent=False,
+              )
+              stage = "start the SFTP subsystem"
+              with client.open_sftp() as sftp:
                   stage = "open the configured remote directory"
-                  ftp.cwd(settings["FTPS_DIRECTORY"])
+                  remote_root = settings["FTPS_DIRECTORY"].rstrip("/") or "/"
+                  sftp.chdir(remote_root)
                   stage = "upload the release"
                   # Publish assets before HTML that references them.
                   files = [path for path in root.rglob("*") if path.is_file()]
@@ -170,43 +183,51 @@ jobs:
                       remote = path.relative_to(root)
                       for parent in reversed(remote.parents[:-1]):
                           if parent not in directories:
+                              parent_posix = parent.as_posix()
                               try:
-                                  ftp.mkd(parent.as_posix())
-                              except ftplib.error_perm:
+                                  sftp.mkdir(parent_posix)
+                              except OSError:
                                   # Confirm the directory exists and is accessible.
-                                  current = ftp.pwd()
-                                  ftp.cwd(parent.as_posix())
-                                  ftp.cwd(current)
+                                  sftp.stat(parent_posix)
                               directories.add(parent)
-                      temporary = remote.with_name(f".upload-{uuid4().hex}").as_posix()
+                      remote_posix = remote.as_posix()
+                      temporary = posixpath.join(
+                          posixpath.dirname(remote_posix),
+                          f".upload-{uuid4().hex}",
+                      ).lstrip("./")
                       try:
-                          with path.open("rb") as contents:
-                              ftp.storbinary(f"STOR {temporary}", contents)
-                          ftp.rename(temporary, remote.as_posix())
-                      except ftplib.all_errors:
+                          sftp.put(str(path), temporary)
                           try:
-                              ftp.delete(temporary)
-                          except ftplib.all_errors:
+                              sftp.posix_rename(temporary, remote_posix)
+                          except OSError:
+                              try:
+                                  sftp.remove(remote_posix)
+                              except FileNotFoundError:
+                                  pass
+                              sftp.rename(temporary, remote_posix)
+                      except Exception:
+                          try:
+                              sftp.remove(temporary)
+                          except Exception:
                               pass
                           raise
-                  stage = "close the FTPS session"
-          except ftplib.all_errors as error:
-              # Raw server replies can contain account or connection details.
-              detail = "connection or protocol error"
+                  stage = "close the SFTP session"
+          except (paramiko.SSHException, OSError) as error:
+              detail = type(error).__name__
               if isinstance(error, socket.gaierror):
                   detail = "hostname lookup failed"
               elif isinstance(error, TimeoutError):
                   detail = "connection or operation timed out"
               elif isinstance(error, ConnectionRefusedError):
                   detail = "connection refused"
-              elif isinstance(error, ssl.SSLCertVerificationError):
-                  detail = "server certificate verification failed"
-              elif isinstance(error, ssl.SSLError):
-                  detail = "TLS error"
-              elif isinstance(error, ftplib.Error):
-                  code = str(error)[:3]
-                  if len(code) == 3 and code.isascii() and code.isdecimal():
-                      detail = f"FTP reply {code}"
-              raise SystemExit(f"::error::FTPS could not {stage} ({detail}).") from None
-          print(f"Uploaded {len(files)} release files over FTPS.")
+              elif isinstance(error, paramiko.AuthenticationException):
+                  detail = "authentication failed"
+              elif isinstance(error, FileNotFoundError):
+                  detail = "remote path not found"
+              elif isinstance(error, PermissionError):
+                  detail = "permission denied"
+              raise SystemExit(f"::error::SFTP could not {stage} ({detail}).") from None
+          finally:
+              client.close()
+          print(f"Uploaded {len(files)} release files over SFTP.")
           PY
