@@ -185,6 +185,7 @@ const VisuallyHidden = styled.span`
 /** Accent heading used for metadata labels and secondary section headings. */
 const AdditionalInfo = styled.h3`
   ${H5Style}
+  position: relative;
   color: ${colors.textHighlight};
   text-transform: uppercase;
 

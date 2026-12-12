@@ -16,7 +16,7 @@ const LearnMore = ({
   return (
     <LearnMoreWrapper>
       <LearnMoreLink
-        size={size}
+        $size={size}
         aria-label={title ? `Learn More about ${title}` : undefined}
         to={`/portfolio/project/${projectId ?? ""}`}
       >

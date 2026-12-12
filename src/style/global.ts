@@ -25,7 +25,6 @@ const GlobalStyle = createGlobalStyle`
     }
     *{ 
         box-sizing: border-box;
-        position: relative;
         margin: 0; 
         padding: 0; 
     }

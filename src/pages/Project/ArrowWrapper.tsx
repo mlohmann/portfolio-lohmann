@@ -16,14 +16,15 @@ const fadeInAnimation = (translateX: string) => keyframes`
 `;
 
 /** Animated entry surface for the previous/next project preview. */
-const ArrowWrapper = styled.div.withConfig({
-  shouldForwardProp: (prop) => prop !== "direction",
-})<Direction & { $active: boolean }>`
+const ArrowWrapper = styled.div<{
+  $direction: Direction["direction"];
+  $active: boolean;
+}>`
   opacity: 1;
 
-  ${({ direction, $active }) => {
+  ${({ $direction, $active }) => {
     if ($active) return;
-    const translateX = direction === "next" ? "100%" : "-100%";
+    const translateX = $direction === "next" ? "100%" : "-100%";
     return css`
       @media (prefers-reduced-motion: no-preference) {
         animation: ${fadeInAnimation(translateX)} ${animation.normal} ease-in 3s

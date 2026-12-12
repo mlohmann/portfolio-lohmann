@@ -1,10 +1,11 @@
 /**
  * Regression coverage for semantic headings, live regions, and shared accessibility
  * components. */
+import { StrictMode } from "react";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { Loading, ErrorDisplay, RouteAnnouncer, Footer } from "../components";
+import { Loading, ErrorDisplay, RouteAnnouncer, RouteFocusHandler, Footer } from "../components";
 import { renderRoute } from "./TestWrapper";
 
 describe("Accessibility enhancements", () => {
@@ -35,6 +36,22 @@ describe("Accessibility enhancements", () => {
     expect(announcer?.getAttribute("role")).toBe("status");
     expect(announcer?.getAttribute("aria-live")).toBe("polite");
     expect(announcer?.getAttribute("aria-atomic")).toBe("true");
+  });
+
+  it("moves focus only when the pathname changes, including in Strict Mode", () => {
+    const route = (pathname: string) => (
+      <StrictMode>
+        <main id="main">
+          <RouteFocusHandler pathname={pathname}>
+            <h1>{pathname}</h1>
+          </RouteFocusHandler>
+        </main>
+      </StrictMode>
+    );
+    const view = render(route("/about"));
+    expect(document.activeElement).toBe(document.body);
+    view.rerender(route("/press"));
+    expect(document.activeElement).toBe(screen.getByRole("heading", { name: "/press" }));
   });
 
   it("renders Footer copyright text without exposing a heading element", () => {

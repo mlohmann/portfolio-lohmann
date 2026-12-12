@@ -1,3 +1,4 @@
+import { uploadBaseUrl } from "../scripts/supabase-upload-url.mjs";
 import assert from "node:assert/strict";
 import {
   mkdtemp,
@@ -147,6 +148,7 @@ test("CMS generation is reproducible and uploader dry-runs cannot send network r
   );
   for (const name of [
     "generate-supabase-import.mjs",
+    "supabase-upload-url.mjs",
     "upload-supabase-images.mjs",
     "upload-supabase-data.mjs",
   ]) {
@@ -204,6 +206,7 @@ test("CMS generation is reproducible and uploader dry-runs cannot send network r
     `import assert from 'node:assert/strict';
 const columns = ${JSON.stringify(columns)};
 globalThis.fetch = async (url, options) => {
+  assert.equal(options.redirect, 'error');
   const table = new URL(url).pathname.split('/').at(-1);
   assert.ok(columns[table], 'Unknown upload table: ' + table);
   for (const row of JSON.parse(options.body)) {
@@ -319,4 +322,13 @@ test("responsive-image generator works on synthetic artwork without original pro
       (await readFile(path.join(directory, "public", variant.src.slice(1))))
         .length > 0,
     );
+});
+
+
+test("upload secrets require HTTPS outside loopback", () => {
+  assert.equal(uploadBaseUrl("https://cms.example/"), "https://cms.example");
+  assert.equal(uploadBaseUrl("http://127.0.0.1:54321"), "http://127.0.0.1:54321");
+  assert.throws(() => uploadBaseUrl("http://cms.example"));
+  assert.throws(() => uploadBaseUrl("http://localhost.example"));
+  assert.throws(() => uploadBaseUrl("https://user:password@cms.example"));
 });

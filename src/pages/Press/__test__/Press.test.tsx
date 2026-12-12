@@ -12,15 +12,15 @@ describe("Press", () => {
     expect(await screen.findByText("EJI's New Legacy Museum")).toBeTruthy();
   });
 
-  it("renders the supplied descriptions and transcripts beside each video", async () => {
+  it("keeps titled videos without rendering descriptions or transcripts", async () => {
     renderRoute("/press");
 
     await screen.findByText("EJI's New Legacy Museum");
     for (const article of press.articles) {
       for (const detail of article.videoDetails ?? []) {
         expect(screen.getByTitle(detail.title)).toBeTruthy();
-        expect(screen.getByText(detail.audioDescription)).toBeTruthy();
-        expect(screen.getByText(detail.transcript)).toBeTruthy();
+        expect(screen.queryByText(detail.audioDescription)).toBeNull();
+        expect(screen.queryByText(detail.transcript)).toBeNull();
       }
     }
   });

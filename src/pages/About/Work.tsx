@@ -1,12 +1,9 @@
 import { Fragment } from "react";
 
-import { useContent } from "@/hooks";
 import { AnimatedOnScroll, Spacer, Column, AdditionalInfo, HideDesktop } from "@/components";
 import AboutCard from "./AboutCard";
 import AboutRow from "./AboutRow";
 import AboutTimeline from "./AboutTimeline";
-import { Loading } from "@/components";
-import { ErrorDisplay } from "@/components/ErrorDisplay";
 
 /** Employment record returned by the `work` content collection. */
 type WorkType = {
@@ -15,15 +12,14 @@ type WorkType = {
   title: string;
 };
 
-/** Loads and displays professional experience in reverse chronological order. */
-const Work = () => {
-  const { data, isLoading, error } = useContent<{ work: WorkType[] }>("work");
+type WorkProps = {
+  items: WorkType[];
+};
 
-  if (error) return <ErrorDisplay>{error.toString()}</ErrorDisplay>;
-  if (isLoading || !data) return <Loading />;
-
+/** Displays professional experience in reverse chronological order. */
+const Work = ({ items }: WorkProps) => {
   // Reverse a copy so presentation order does not mutate cached query data.
-  const reversed = data.work ? [...data.work].reverse() : [];
+  const reversed = [...items].reverse();
 
   return (
     <>
@@ -38,7 +34,7 @@ const Work = () => {
 
           return (
             <Fragment key={`${company.company}-${company.title}`}>
-              <AboutRow displayLayout={displayLayout}>
+              <AboutRow $displayLayout={displayLayout}>
                 <Column $desktop={1} $largeDesktop={1} />
                 <Column $desktop={5} $largeDesktop={5}>
                   <AnimatedOnScroll animationIn="fadeInUpMedium">
@@ -65,3 +61,5 @@ const Work = () => {
 };
 
 export default Work;
+
+export type { WorkType };

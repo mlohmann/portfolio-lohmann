@@ -2,6 +2,7 @@
 import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { uploadBaseUrl } from "./supabase-upload-url.mjs";
 import { loadEnv } from "vite";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -160,10 +161,9 @@ const env = loadEnv("development", root, [
   "NEXT_PUBLIC_SUPABASE_URL",
   "SUPABASE_SECRET_KEY",
 ]);
-const base = env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+const base = uploadBaseUrl(env.NEXT_PUBLIC_SUPABASE_URL);
 const key = env.SUPABASE_SECRET_KEY;
 
-if (!base) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL in .env.local.");
 if (!key?.startsWith("sb_secret_")) {
   throw new Error(
     "Set SUPABASE_SECRET_KEY=sb_secret_... in .env.local or your environment. Use the service/secret key from Supabase Settings > API Keys.",
@@ -205,6 +205,7 @@ for (const tableName of order) {
   const url = `${base}/rest/v1/${tableName}`;
   const response = await fetch(url, {
     method: "POST",
+    redirect: "error",
     headers: {
       apikey: key,
       Authorization: `Bearer ${key}`,

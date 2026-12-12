@@ -2,6 +2,7 @@
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { uploadBaseUrl } from "./supabase-upload-url.mjs";
 import { loadEnv } from "vite";
 
 // Validate the complete manifest before the first network request, so a missing
@@ -45,9 +46,8 @@ if (!process.argv.includes("--dry-run")) {
     "NEXT_PUBLIC_SUPABASE_URL",
     "SUPABASE_SECRET_KEY",
   ]);
-  const base = env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
+  const base = uploadBaseUrl(env.NEXT_PUBLIC_SUPABASE_URL);
   const key = env.SUPABASE_SECRET_KEY;
-  if (!base) throw new Error("Set NEXT_PUBLIC_SUPABASE_URL in .env.local.");
   if (!key?.startsWith("sb_secret_"))
     throw new Error(
       "Set SUPABASE_SECRET_KEY=sb_secret_... in .env.local or your terminal environment. Use the server-only secret key from Supabase Settings > API Keys; never prefix it with NEXT_PUBLIC_ or VITE_.",
@@ -60,6 +60,7 @@ if (!process.argv.includes("--dry-run")) {
       .join("/");
     const response = await fetch(`${base}/storage/v1/object/${object}`, {
       method: "POST",
+      redirect: "error",
       headers: {
         apikey: key,
         "Content-Type": file.contentType,

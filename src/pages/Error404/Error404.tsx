@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import styled from "styled-components";
 
-import { ContentWrapper, Paragraph, Spacer } from "@/components";
+import { AnimatedOnScroll, ContentWrapper, Paragraph, Spacer } from "@/components";
 import { ProjectTitle } from "../Project/ProjectTypography";
 import { colors, effects, sizes, typography } from "@/style";
 import Seo from "@/seo";
@@ -27,12 +27,16 @@ const Error404 = () => (
     <Seo title="Page Not Found" path="/404" />
     <Spacer size="xl" />
     <ProjectTitle tabIndex={-1}>Error404</ProjectTitle>
-    <Paragraph>
-      The page you are looking for does not exist or may have been moved.
-    </Paragraph>
+    <AnimatedOnScroll animationIn="fadeInUpMedium">
+      <Paragraph>
+        The page you are looking for does not exist or may have been moved.
+      </Paragraph>
+    </AnimatedOnScroll>
     <Spacer size="md" />
-    <HomeLink to="/">Return Home</HomeLink>
-    <HomeLink to="/portfolio">View Portfolio</HomeLink>
+    <AnimatedOnScroll animationIn="fadeInUpMedium">
+      <HomeLink to="/">Return Home</HomeLink>
+      <HomeLink to="/portfolio">View Portfolio</HomeLink>
+    </AnimatedOnScroll>
     <Spacer size="xxl" />
   </ContentWrapper>
 );

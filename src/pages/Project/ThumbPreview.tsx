@@ -44,15 +44,15 @@ const ThumbPreview = ({
   };
 
   return (
-    <PreviewWrapper direction={direction}>
+    <PreviewWrapper $direction={direction}>
       <ArrowWrapper
-        direction={direction}
+        $direction={direction}
         $active={active}
         onAnimationEnd={onAnimationEnd}
       >
         <LinkWrapper
           className={active ? "active " + direction : direction}
-          direction={direction}
+          $direction={direction}
           to={`/portfolio/project/${id}`}
           title={"Go to project " + title}
           onFocus={() => setActive(true)}
@@ -62,15 +62,15 @@ const ThumbPreview = ({
             <PreviewImage
               src={imageUrl(thumbnail.src, config.screenPath)}
               alt={title}
-              direction={direction}
+              $direction={direction}
             />
           ) : null}
-          <IconWrapper direction={direction}>
+          <IconWrapper>
             <SVGWrapper
               width="64"
               height="64"
               viewBox="0 0 64 64"
-              direction={direction}
+              $direction={direction}
               aria-hidden="true"
               focusable="false"
             >

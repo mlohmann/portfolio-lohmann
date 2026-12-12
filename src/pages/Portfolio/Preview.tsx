@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import styled from "styled-components";
 
@@ -22,7 +22,7 @@ import { ProjectTitle, ProjectHeading } from "./PortfolioTypography";
 import LearnMore from "./LearnMore";
 import PreviewRow from "./PreviewRow";
 import ImageWrapper from "@/components/ImageWrapper";
-import HorizontalSpacerWrapper from "./HorizontalSpacerWrapper";
+import HorizontalSpacer from "./HorizontalSpacer";
 
 const PreviewImageLink = styled(Link)`
   display: block;
@@ -44,29 +44,37 @@ const Preview = ({
   index = 0,
   displayLayout = "left",
 }: PreviewProps) => {
+  const [titleSettled, setTitleSettled] = useState(false);
   const projectLink = `/portfolio/project/${id}`;
 
   return (
-    <PreviewRow displayLayout={displayLayout}>
+    <PreviewRow $displayLayout={displayLayout}>
       {/* Description and divider column; PreviewRow controls its visual side. */}
       <Column $largeDesktop={6} $desktop={6}>
-        <RowFullHeight>
+        <RowFullHeight data-title-settled={titleSettled}>
           <HideTouch>
             <Column $largeDesktop="1-6" $desktop="1-6" />
           </HideTouch>
           <ColumnAlignEnd $largeDesktop="1-6" $desktop="1-6">
             <FullWidth>
               {index > 0 ? (
-                <HorizontalSpacerWrapper />
+                <HorizontalSpacer />
               ) : (
                 <HideTouch>
-                  <HorizontalSpacerWrapper />
+                  <HorizontalSpacer />
                 </HideTouch>
               )}
             </FullWidth>
           </ColumnAlignEnd>
           <Column $largeDesktop="4-6" $desktop="4-6">
-            <AnimatedOnScroll animationIn="fadeInUpMedium">
+            <AnimatedOnScroll
+              animationIn="fadeInUpMedium"
+              onAnimationEnd={(event) => {
+                if (event.target === event.currentTarget && event.animationName === "fadeInUpMedium") {
+                  setTitleSettled(true);
+                }
+              }}
+            >
               <>
                 <HideDesktop>
                   <Spacer size="lg" />

@@ -48,7 +48,9 @@ const Seo = ({
 }: SeoProps) => {
   useEffect(() => {
     const canonicalUrl = `${SITE_URL}${path === "/" ? "" : path}`;
-    const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
+    const fullTitle = title.includes(SITE_NAME)
+      ? title
+      : `${title} | ${SITE_NAME}`;
 
     document.title = fullTitle;
     setMeta("description", description);

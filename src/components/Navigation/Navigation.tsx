@@ -88,7 +88,9 @@ const Navigation = () => {
     const { signal } = controller;
 
     const main = document.getElementById("main");
+    const footer = document.querySelector("footer");
     main?.toggleAttribute("inert", Boolean(showmenu));
+    footer?.toggleAttribute("inert", Boolean(showmenu));
     menuRef.current?.toggleAttribute("inert", !showmenu);
 
     if (showmenu) {
@@ -133,13 +135,14 @@ const Navigation = () => {
       // One abort removes every listener registered during this open-menu effect.
       controller.abort();
       main?.removeAttribute("inert");
+      footer?.removeAttribute("inert");
     };
   }, [showmenu, handleClickOutside, handleMenuToggle]);
 
   return (
     <>
       <NavigationFull
-        showmenu={showmenu}
+        $showmenu={showmenu}
         ref={menuRef}
         id="site-navigation"
         role="dialog"
@@ -148,9 +151,9 @@ const Navigation = () => {
         aria-hidden={!showmenu}
       >
         <NavWrapper>
-          <NavList showmenu={showmenu}>
+          <NavList $showmenu={showmenu}>
             {NAV_LINKS.map(({ to, display }, idx) => (
-              <NavItem showmenu={showmenu} key={display} index={idx}>
+              <NavItem $showmenu={showmenu} key={display} $index={idx}>
                 <NavLink
                   to={to}
                   activeProps={{ "data-active": true }}

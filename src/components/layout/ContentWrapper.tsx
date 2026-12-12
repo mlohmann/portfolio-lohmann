@@ -5,8 +5,9 @@ import BreakpointWidths from "./BreakpointWidths";
 
 /** Page-level container reserving vertical space for the fixed site footer. */
 const ContentWrapper = styled(BreakpointWidths)`
+  position: relative;
   margin: auto;
-  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
   padding-top: ${sizes.contentTop}px;
   padding-bottom: ${sizes.footer}px;

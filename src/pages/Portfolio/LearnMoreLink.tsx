@@ -9,9 +9,7 @@ import ArrowRight from "./ArrowRight";
 const { activeHover, beforeAfter, focus } = effects;
 
 /** Styled project-detail link with optional responsive text sizing. */
-const LearnMoreLink = styled(Link).withConfig({
-  shouldForwardProp: (prop) => prop !== "size",
-})<DisplaySizeType>`
+const LearnMoreLink = styled(Link)<{ $size?: DisplaySizeType["size"] }>`
   ${SmallStyle}
   color: ${colors.secondary};
   font-weight: ${typography.weight.semibold};
@@ -27,8 +25,7 @@ const LearnMoreLink = styled(Link).withConfig({
   position: relative;
   cursor: pointer;
 
-  ${({ size }: DisplaySizeType) =>
-    size === "lg" && `font-size: ${typography.sizing.p};`};
+  ${({ $size }) => $size === "lg" && `font-size: ${typography.sizing.p};`};
 
   span {
     position: relative;

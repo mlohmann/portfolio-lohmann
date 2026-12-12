@@ -4,9 +4,7 @@ import type { Direction } from "@/types";
 import { animation, sizes } from "@/style";
 
 /** Thumbnail treatment for directional project navigation. */
-const PreviewImage = styled.img.withConfig({
-  shouldForwardProp: (prop) => prop !== "direction",
-})<Direction>`
+const PreviewImage = styled.img<{ $direction: Direction["direction"] }>`
   position: absolute;
   top: 0;
   width: ${sizes.projectNavThumb}px;
@@ -18,13 +16,13 @@ const PreviewImage = styled.img.withConfig({
     transition: none;
   }
 
-  ${({ direction }) => {
-    const rotateValue = direction === "next" ? "-90deg" : "90deg";
-    const transformOriginValue = direction === "next" ? "100% 50%" : "0% 50%";
+  ${({ $direction }) => {
+    const rotateValue = $direction === "next" ? "-90deg" : "90deg";
+    const transformOriginValue = $direction === "next" ? "100% 50%" : "0% 50%";
 
     return css`
-      right: ${direction === "next" ? "100%" : "auto"};
-      left: ${direction === "prev" ? "100%" : "auto"};
+      right: ${$direction === "next" ? "100%" : "auto"};
+      left: ${$direction === "prev" ? "100%" : "auto"};
       transform: rotateY(${rotateValue});
       transform-origin: ${transformOriginValue};
 
